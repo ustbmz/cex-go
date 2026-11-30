@@ -1,3 +1,11 @@
+![现货](docs/trade.png)
+
+![订单](docs/orders.png)
+
+![资产](docs/assets.png)
+
+![永续](docs/futures.png)
+
 # 学习文档
 
 这份文档说明如何做出和当前仓库一样的交易所后端。`cex-go` 里只有 Go 后端。原来的前端在 `cex-learning/web`，用 TypeScript 和 React 写，框架是 Umi。这份笔记不沿用它。新页面在 `web/`，用 React 和 React Router。开发服务器把 `/api` 代理到 `http://localhost:12306`。先启动后端，再在 `web/` 里执行 `npm install` 和 `npm run dev`，浏览器打开 `http://127.0.0.1:5173`。合约在 `cex-learning/contracts`，这个进程不部署、也不发送合约交易。`ClaimableUSDT.sol` 是测试网上可自助领取的教学 USDT，用来演示充值。`layerzero-oft` 里的 `YoutiaoTestnetUSDT` 是测试网跨链币 `ytUSDT`，通过 LayerZero 在链之间销毁再铸造。按下面的顺序做，做完后页面 `/trade`、`/orders`、`/assets`、`/solana`、`/tron`、`/futures`、`/bridge` 能接到同一套接口。
