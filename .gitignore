@@ -1,0 +1,8 @@
+/data/
+*.wal
+.env
+web/node_modules/
+web/dist/
+contracts/**/cache/
+contracts/**/out/
+contracts/**/node_modules/

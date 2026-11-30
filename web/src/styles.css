@@ -1,0 +1,421 @@
+:root {
+  color: #e6e8ea;
+  background: #0b0e11;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  --line: #1e2329;
+  --panel: #12161c;
+  --up: #0ecb81;
+  --down: #f6465d;
+  --dim: #848e9c;
+  --gold: #f0b90b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-decoration: none; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0 1.1rem;
+  background: #0e1217;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; letter-spacing: 0.14em; color: var(--gold); }
+nav { display: flex; gap: 0.3rem; flex: 1; }
+nav a { padding: 0.35rem 0.7rem; color: var(--dim); border-radius: 6px; }
+nav a.active { color: #fff; background: #1e2329; }
+
+.login { position: relative; display: flex; align-items: center; gap: 0.6rem; }
+.login .who { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; }
+.login > button, .login-panel button {
+  background: transparent;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+}
+.login-panel {
+  position: absolute;
+  right: 0;
+  top: 2.5rem;
+  width: 300px;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.9rem;
+  background: #1a1f26;
+  border: 1px solid #2b3139;
+  border-radius: 10px;
+  z-index: 6;
+}
+.login-panel .row button { flex: 1; }
+
+.desk {
+  flex: 1;
+  height: calc(100vh - 52px);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr) 300px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.quote { grid-column: 1 / -1; background: var(--panel); padding: 0.7rem 1rem 0.85rem; }
+.pairs { display: flex; gap: 0.35rem; overflow-x: auto; margin-bottom: 0.75rem; }
+.pair {
+  display: grid;
+  justify-items: start;
+  gap: 0.05rem;
+  background: transparent;
+  border: 0;
+  color: var(--dim);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.pair small { font-size: 0.68rem; color: var(--dim); }
+.pair.on { color: #fff; background: #1e2329; }
+.pair.on small { color: #c4c8cc; }
+.quote-main { display: flex; align-items: flex-end; gap: 1.4rem; }
+.pair-name { font-size: 1.25rem; font-weight: 700; }
+.pair-name span, .pair-src, .dim { color: var(--dim); }
+.pair-src { font-size: 0.75rem; margin-top: 0.15rem; }
+.px { font-family: "IBM Plex Mono", monospace; font-size: 1.8rem; line-height: 1; font-weight: 500; }
+.chg { font-family: "IBM Plex Mono", monospace; padding-bottom: 0.2rem; }
+.stats { display: flex; gap: 1.4rem; margin: 0 0 0 auto; }
+.stats div { display: grid; gap: 0.15rem; }
+.stats dt { color: var(--dim); font-size: 0.72rem; }
+.stats dd { margin: 0; font-family: "IBM Plex Mono", monospace; }
+
+.book, .tape, .ticket { background: #0e1217; min-height: 0; min-width: 0; }
+.pane-title {
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.ticket .pane-title { padding: 0 0 0.1rem; }
+.book, .tape { padding: 0.4rem 0 0.8rem; overflow: hidden; display: flex; flex-direction: column; }
+.ladder { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.asks, .bids { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.asks { justify-content: flex-end; }
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 0.16rem 0.85rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+}
+.cols span:nth-child(n + 2) { text-align: right; }
+.depth {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  color: #e6e8ea;
+  background: transparent;
+}
+.depth span { position: relative; z-index: 1; }
+.depth.ask span:first-child { color: var(--down); }
+.depth.bid span:first-child { color: var(--up); }
+.depth::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w);
+  max-width: 38%;
+  pointer-events: none;
+}
+.depth.ask::after { background: rgb(246 70 93 / 18%); }
+.depth.bid::after { background: rgb(14 203 129 / 18%); }
+.mid { display: flex; align-items: baseline; gap: 0.45rem; padding: 0.45rem 0.85rem; border-block: 1px solid var(--line); }
+.mid strong { font-family: "IBM Plex Mono", monospace; font-size: 1.25rem; }
+.tape .muted, .book .muted { padding: 0.6rem 0.85rem; }
+
+.ticket { padding: 0.9rem; display: grid; align-content: start; gap: 0.7rem; }
+.switch, .types { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+.switch button, .types button, .ticket .submit {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem;
+  background: #1e2329;
+  color: var(--dim);
+}
+.switch .on.buy, .ticket .submit.buy { background: var(--up); color: #08140e; }
+.switch .on.sell, .ticket .submit.sell { background: var(--down); color: #1a0608; }
+.types .on { color: #fff; }
+.ticket label { display: grid; gap: 0.3rem; color: var(--dim); font-size: 0.8rem; }
+.ticket input::placeholder { color: #5e6673; }
+.login-panel textarea, .ticket input, .page input {
+  width: 100%;
+  background: #0b0e11;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+}
+
+.page { padding: 1.4rem 1.5rem 3rem; display: grid; gap: 0.7rem; align-content: start; }
+.page h1 { margin: 0; font-size: 1.3rem; }
+.page h2 { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--dim); font-weight: 500; }
+.page button, .page .row button {
+  width: fit-content;
+  background: transparent;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+.page table { border-collapse: collapse; width: 100%; }
+.page th, .page td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.page tr.picked td { background: #1e2329; }
+.muted { color: var(--dim); }
+.error { color: var(--down); }
+.ok { color: var(--up); }
+.row { display: flex; gap: 0.5rem; }
+
+.assets {
+  flex: 1;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 1.35rem 1.4rem 2.8rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.assets h1 { margin: 0; font-size: 1.35rem; }
+.assets h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.assets-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.assets-head p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.assets-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.72fr);
+  grid-template-areas:
+    "balances deposit"
+    "addresses deposit";
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.assets-board > section,
+.assets-board > form {
+  background: #0e1217;
+  padding: 1rem 1.05rem 1.15rem;
+  min-width: 0;
+}
+.balances { grid-area: balances; }
+.addresses { grid-area: addresses; }
+.deposit { grid-area: deposit; display: grid; align-content: start; gap: 0.75rem; }
+.deposit h2 { margin-bottom: 0; }
+.deposit .muted { margin: -0.35rem 0 0; font-size: 0.8rem; }
+.bal-head, .bal-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+.bal-head { color: var(--dim); font-size: 0.72rem; padding-bottom: 0.35rem; }
+.bal-head span:nth-child(n + 2), .bal-num { text-align: right; }
+.bal-row { padding: 0.72rem 0; border-top: 1px solid var(--line); }
+.coin { display: grid; gap: 0.12rem; }
+.coin b { font-weight: 600; letter-spacing: 0.03em; }
+.coin span { color: var(--dim); font-size: 0.75rem; }
+.bal-num { font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; }
+.addr-row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.72rem 0;
+  border-top: 1px solid var(--line);
+}
+.addr-row:first-of-type { border-top: 0; padding-top: 0; }
+.chain-tag { color: var(--gold); font-size: 0.78rem; }
+.addr-row code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assets .empty { margin: 0; }
+.assets .ghost, .assets .copy {
+  background: transparent;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.42rem 0.8rem;
+}
+.assets .copy { padding: 0.28rem 0.55rem; color: var(--dim); font-size: 0.75rem; }
+.assets .ghost:disabled, .assets .submit:disabled { opacity: 0.6; }
+.assets label { display: grid; gap: 0.3rem; color: var(--dim); font-size: 0.8rem; }
+.assets input {
+  width: 100%;
+  background: #0b0e11;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+}
+.assets .submit {
+  border: 0;
+  border-radius: 6px;
+  background: var(--up);
+  color: #08140e;
+  font-weight: 650;
+  padding: 0.65rem;
+}
+
+.perp {
+  flex: 1;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 1.35rem 1.4rem 2.8rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.perp h1 { margin: 0; font-size: 1.35rem; }
+.perp h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.perp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.perp-head p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.perp-stats { display: flex; gap: 1.6rem; margin: 0; }
+.perp-stats div { display: grid; gap: 0.15rem; justify-items: end; }
+.perp-stats dt { color: var(--dim); font-size: 0.72rem; }
+.perp-stats dd { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; }
+.perp-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.7fr);
+  grid-template-areas: "contracts ticket";
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.perp-board > section,
+.perp-board > form {
+  background: #0e1217;
+  padding: 1rem 1.05rem 1.15rem;
+  min-width: 0;
+}
+.contracts { grid-area: contracts; }
+.positions {
+  background: #0e1217;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.15rem;
+}
+.perp-ticket { grid-area: ticket; display: grid; align-content: start; gap: 0.75rem; }
+.perp-ticket h2 { margin-bottom: 0; }
+.perp-pick { margin: -0.35rem 0 0; font-family: "IBM Plex Mono", monospace; }
+.perp-cols, .perp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(4rem, 0.6fr) minmax(0, 0.8fr);
+  gap: 0.7rem;
+  align-items: center;
+  width: 100%;
+}
+.pos-cols, .pos-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.1fr) 3.4rem minmax(4rem, 0.7fr) minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  width: 100%;
+}
+.perp-cols { font-size: 0.72rem; padding-bottom: 0.35rem; }
+.perp-row, .pos-row {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0.72rem 0.35rem;
+}
+.pos-row { padding-inline: 0; }
+.pos-cols { font-size: 0.72rem; padding-bottom: 0.35rem; }
+.side-pill {
+  justify-self: start;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+}
+.side-pill.long { color: var(--up); background: rgb(14 203 129 / 14%); }
+.side-pill.short { color: var(--down); background: rgb(246 70 93 / 14%); }
+.perp-row.on { background: #1a1f26; box-shadow: inset 2px 0 var(--gold); }
+.perp-num { font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; text-align: right; }
+.perp-cols span:nth-child(n + 2), .pos-cols span:nth-child(n + 3), .perp-row .perp-num, .perp-row > span:last-child {
+  text-align: right;
+}
+.perp .empty { margin: 0; }
+.perp label { display: grid; gap: 0.3rem; color: var(--dim); font-size: 0.8rem; }
+.perp input {
+  width: 100%;
+  background: #0b0e11;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+}
+.perp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.perp-actions button {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.65rem 0.4rem;
+  font-weight: 650;
+}
+.perp-actions button:disabled { opacity: 0.55; }
+.open-long { background: var(--up); color: #08140e; }
+.open-short { background: var(--down); color: #1a0608; }
+.close-pos {
+  background: transparent;
+  border: 1px solid #2b3139;
+  border-radius: 6px;
+  padding: 0.28rem 0.7rem;
+  color: var(--dim);
+}
+.close-pos:disabled { opacity: 0.55; }
+
+@media (max-width: 860px) {
+  .desk { height: auto; grid-template-columns: 1fr; }
+  .stats { margin-left: 0; }
+  .top { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; }
+  .assets { padding: 1rem; }
+  .assets-head { align-items: flex-start; flex-direction: column; }
+  .assets-board {
+    grid-template-columns: 1fr;
+    grid-template-areas: "balances" "addresses" "deposit";
+  }
+  .perp { padding: 1rem; }
+  .perp-head { align-items: flex-start; flex-direction: column; }
+  .perp-stats div { justify-items: start; }
+  .perp-board {
+    grid-template-columns: 1fr;
+    grid-template-areas: "contracts" "ticket";
+  }
+  .perp-cols, .perp-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 3.2rem 3.4rem; }
+  .pos-cols, .pos-row { grid-template-columns: minmax(0, 1.2fr) 2.4rem minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 0.8fr) auto; gap: 0.45rem; }
+}
