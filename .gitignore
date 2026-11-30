@@ -3,6 +3,7 @@
 .env
 web/node_modules/
 web/dist/
+web/.vite/
 contracts/**/cache/
 contracts/**/out/
 contracts/**/node_modules/
