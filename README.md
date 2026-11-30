@@ -2,13 +2,13 @@
 
 教学用的加密货币交易所。现货按价格优先、时间优先撮合，余额用十进制字符串记账，不用 `float64`。页面可以看盘口、下限价单、看资产，也可以开永续仓和平仓。登录用 Supabase 签发的 JWT，页面上的按钮走 GitHub。
 
-![现货](https://files.seeusercontent.com/2026/11/30/d4pX/trade.png)
+<img src="https://files.seeusercontent.com/2026/11/30/d4pX/trade.png" alt="现货" style="zoom:50%;" />
 
-![订单](https://files.seeusercontent.com/2026/11/30/dQ0e/orders.png)
+<img src="https://files.seeusercontent.com/2026/11/30/dQ0e/orders.png" alt="订单" style="zoom:50%;" />
 
-![资产](https://files.seeusercontent.com/2026/11/30/8dQt/assets.png)
+<img src="https://files.seeusercontent.com/2026/11/30/8dQt/assets.png" alt="资产" style="zoom:50%;" />
 
-![永续](https://files.seeusercontent.com/2026/11/30/j5Ol/futures.png)
+<img src="https://files.seeusercontent.com/2026/11/30/j5Ol/futures.png" alt="永续" style="zoom:50%;" />
 
 ## 仓库里现在有什么
 
