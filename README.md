@@ -2,6 +2,8 @@
 
 教学用的加密货币交易所。现货按价格优先、时间优先撮合，余额用十进制字符串记账，不用 `float64`。页面可以看盘口、下限价单、看资产，也可以开永续仓和平仓。登录用 Supabase 签发的 JWT，页面上的按钮走 GitHub。
 
+这个项目收在 [区块链开发学习中心](https://ustbmz.github.io/BlockchainStudy)。
+
 <img src="https://files.seeusercontent.com/2026/11/30/d4pX/trade.png" alt="现货" style="zoom:50%;" />
 
 <img src="https://files.seeusercontent.com/2026/11/30/dQ0e/orders.png" alt="订单" style="zoom:50%;" />
@@ -30,7 +32,7 @@
 | `/futures` | 永续开仓、看标记盈亏、平仓。模拟账户和现货 USDT 分开 |
 | `/bridge` | 只向接口询价，不发送跨链交易 |
 
-`cmd/server/main.go` 现在只打印 `cex-go` 就退出。[学习笔记](学习笔记.md)第 14 节写的是完整进程的启动顺序。本机 `:12306` 上听着的，是之前编译好的那份程序。
+`cmd/server/main.go` 现在只打印 `cex-go` 就退出。[项目笔记](项目笔记.md)第 14 节写的是完整进程的启动顺序。本机 `:12306` 上听着的，是之前编译好的那份程序。
 
 本地打开页面：
 
